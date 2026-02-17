@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Language Families Dashboard (D3)</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+
+<body>
+  <header class="site-header">
+    <h1 class="title">Language Families Dashboard</h1>
+    <p class="subtitle">Interactive D3.js charts (counts + proportions)</p>
+  </header>
+
+  <main>
+    <h1>Language Families in the Dataset</h1>
+  
+    <!-- How to use (clickable navigation) -->
+    <section class="howto" id="howto">
+      <h2>How to use</h2>
+      <ul>
+        <li><a href="#barSection" class="nav-link">Jump to Bar Chart</a></li>
+        <li><a href="#pieSection" class="nav-link">Jump to Pie Chart</a></li>
+        <li><b>Click</b> a legend item to show only that family</li>
+        <li><b>Shift-click</b> (or Ctrl/Cmd-click) to select multiple families</li>
+        <li>Press <b>Show All</b> to reset</li>
+      </ul>
+    </section>
+  
+    <section class="viz" id="barSection">
+      <h2>Bar Chart: Frequency of Language Families</h2>
+      <div class="panel">
+        <div id="barChart"></div>
+        <div class="legendCol">
+          <div id="barLegend"></div>
+        </div>
+      </div>
+      <p id="barInfo"></p>
+    </section>
+  
+    <section class="viz" id="pieSection">
+      <h2>Pie Chart: Proportion of Language Families</h2>
+      <div class="panel">
+        <div id="pieChart"></div>
+        <div class="legendCol">
+          <div id="pieLegend"></div>
+        </div>
+      </div>
+      <p id="pieInfo">Click a slice or legend to filter.</p>
+    </section>
+  </main>
+  
+
+  <script src="index.js"></script>
+</body>
+</html>

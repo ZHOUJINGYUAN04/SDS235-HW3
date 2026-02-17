@@ -1,0 +1,338 @@
+/*wallpaper*/
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+
+body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+  
+    background-color: #FFC0CB;  /* solid pink */
+  
+    color: #5a0033;   /* darker berry text for better readability */
+  }
+  
+  
+
+/*Header */
+.site-header {
+  text-align: center;
+  padding: 42px 16px 18px 16px;
+}
+
+.title {
+  font-size: clamp(28px, 4vw, 56px);
+  font-weight: 850;
+}
+
+.subtitle {
+  margin-top: 10px;
+  font-size: clamp(14px, 1.6vw, 18px);
+  opacity: 0.92;
+}
+
+/*Layout*/
+.container {
+  max-width: 1400px;     /* wider page so charts can be bigger */
+  margin: 0 auto;
+  padding: 18px 16px 44px 16px;
+}
+
+.center { text-align: center; }
+
+.card {
+    background: rgba(255, 255, 255, 0.22); /* lighter than before */
+    backdrop-filter: blur(14px);
+    border-radius: 18px;
+    padding: 22px 18px;
+  
+    box-shadow: 0 14px 42px rgba(0, 0, 0, 0.12); /* lighter shadow */
+    margin-bottom: 22px;
+  
+    border: 1px solid rgba(255, 255, 255, 0.28); /* soft border */
+  }
+  
+  .viz-right {
+    background: rgba(255, 255, 255, 0.18); /* lighter legend panel */
+    border-radius: 16px;
+    padding: 12px;
+  
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  
+
+.intro { margin-bottom: 22px; }
+
+.card-title {
+  font-size: clamp(18px, 2.2vw, 28px);
+  margin-bottom: 6px;
+}
+
+.card-desc {
+  font-size: 14px;
+  opacity: 0.9;
+  margin-bottom: 14px;
+}
+
+.tips {
+  margin-top: 10px;
+  padding-left: 18px;
+  opacity: 0.95;
+}
+
+.tips li { margin: 8px 0; }
+
+/* Two-column layout per chart */
+.viz-2col {
+  display: grid;
+  grid-template-columns: 2.3fr 1fr; /* left big graph, right legend */
+  gap: 18px;
+  align-items: start;
+}
+
+.viz-left {
+  min-width: 0;
+}
+
+.viz-right {
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 12px;
+}
+
+.legend-title {
+  text-align: center;
+  font-size: 14px;
+  opacity: 0.95;
+  margin: 6px 0 10px 0;
+  letter-spacing: 0.2px;
+}
+
+/* Stack on smaller screens */
+@media (max-width: 950px) {
+  .viz-2col {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chart {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Make SVG fill its column */
+svg {
+  width: 100% !important;
+  height: auto !important;
+  max-width: none !important;
+}
+
+
+.callout { margin-top: 12px; text-align: center; }
+.callout-text { font-weight: 800; font-size: 15px; }
+
+/* D3 styling */
+.bar {
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.bar:hover { opacity: 0.85; }
+.bar.selected { stroke: #ffffff; stroke-width: 3px; }
+
+.slice {
+  cursor: pointer;
+  transition: transform 0.15s ease;
+  stroke: rgba(255,255,255,0.9);
+  stroke-width: 2px;
+}
+.slice:hover { transform: scale(1.02); }
+
+.axis-label {
+  font-size: 12px;
+  fill: rgba(255,255,255,0.95);
+}
+
+.legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* matrix */
+    gap: 12px;
+    margin-top: 14px;
+  }
+  
+  .legend-item {
+    display: grid;
+    grid-template-columns: 16px 1fr;
+    grid-template-rows: auto auto;
+    gap: 4px 10px;
+  
+    padding: 10px 14px;
+    gap:10px;
+    font-size: 20px;
+    border-radius: 12px;
+  
+    cursor: pointer;
+  
+    background: #ffffff;              /* solid white */
+    border: 2px solid #ff9ecf;        /* soft pink border */
+  
+    transition: all 0.2s ease;
+  }
+  
+  .legend-item:hover {
+    background: #ffe4ec;              /* light pink hover */
+    transform: translateY(-2px);
+  }
+  
+  .legend-item.active {
+    background: #ff9ecf;              /* stronger pink when active */
+    border-color: #d63384;
+    color: white;
+  }
+  
+  .legend-swatch {
+    flex:0 0 auto
+  }
+  
+  .legend-name {
+    font-weight: 700;
+    font-size: 13px;
+    color: #8B004B;
+  }
+  
+  .legend-value {
+    font-size: 12px;
+    font-weight: 700;
+    color: #5a0033;
+  }
+  
+  .legend-item.active .legend-name,
+  .legend-item.active .legend-value {
+    color: white;
+  }
+  
+
+/* Footer */
+.footer {
+  text-align: center;
+  margin-top: 10px;
+  opacity: 0.9;
+}
+.show-all-btn {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid #ff9ecf;
+    background: #ffffff;
+    color: #8B004B;
+    font-weight: 800;
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  
+  .show-all-btn:hover {
+    background: #ffe4ec;
+    transform: translateY(-1px);
+  }
+  .bar-label {
+    pointer-events: none;
+  }
+  
+  .howto {
+    max-width: 1100px;
+    margin: 18px auto 26px auto;
+    padding: 18px 22px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+  }
+  
+  .howto h2 {
+    margin: 0 0 10px 0;
+    text-align: center;
+  }
+  
+  .howto ul {
+    margin: 0;
+    padding-left: 18px;
+    line-height: 1.6;
+  }
+  
+  .nav-link {
+    font-weight: 900;
+    color: #8B004B;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  
+  .nav-link:hover {
+    opacity: 0.8;
+  }
+
+  /* ===== FIX: your HTML uses .panel + .legendCol, not .viz-2col ===== */
+.panel{
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 420px; /* chart left, legend right */
+    gap: 18px;
+    align-items: start;
+  
+    width: min(1500px, 96vw);
+    margin: 0 auto;
+    padding: 16px;
+    border-radius: 18px;
+  
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 14px 42px rgba(0, 0, 0, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+  }
+  
+  /* Make chart column behave in CSS grid */
+  .panel > #barChart,
+  .panel > #pieChart{
+    min-width: 0;
+  }
+  
+  /* Legend right column container */
+  .legendCol{
+    min-width: 0;
+    max-height: 760px;
+    overflow: auto;
+    padding: 12px;
+    border-radius: 16px;
+  
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  
+  #barLegend, #pieLegend{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2-column legend matrix */
+    gap: 12px;
+  }
+  
+  /* Make legend items span nicely in the grid */
+  #barLegend .legend-item, #pieLegend .legend-item{
+    width: 100%;
+  }
+  
+  /* Responsive: stack chart and legend on small screens */
+  @media (max-width: 980px){
+    .panel{
+      grid-template-columns: 1fr;
+    }
+    #barLegend, #pieLegend{
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  
+  #pieClickInfo {
+    margin-top: 12px;
+    font-weight: 800;
+  }
+  
+  
+  
